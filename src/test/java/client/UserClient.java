@@ -31,20 +31,20 @@ public class UserClient extends BaseClient {
                 .then();
     }
 
+    // Клиент только выполняет запрос — проверка statusCode(202) в tearDown теста
     @Step("Удаление пользователя (cleanup)")
-    public void delete(String accessToken) {
-        given()
+    public ValidatableResponse delete(String accessToken) {
+        return given()
                 .spec(requestSpec())
                 .header("Authorization", accessToken)
                 .when()
                 .delete(USER_PATH)
-                .then()
-                .statusCode(202);
+                .then();
     }
 
     @Step("Выход из системы (logout)")
-    public void logout(String refreshToken) {
-        given()
+    public ValidatableResponse logout(String refreshToken) {
+        return given()
                 .spec(requestSpec())
                 .body(Map.of("token", refreshToken))
                 .when()

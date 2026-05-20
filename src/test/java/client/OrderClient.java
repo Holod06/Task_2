@@ -7,7 +7,7 @@ import model.Order;
 import static io.restassured.RestAssured.given;
 import static client.ApiConfig.*;
 
-public class OrderClient extends client.BaseClient {
+public class OrderClient extends BaseClient {
 
     @Step("Создание заказа с авторизацией")
     public ValidatableResponse createWithAuth(Order order, String accessToken) {
